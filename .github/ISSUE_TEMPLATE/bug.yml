@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible API or example problem
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Never include API keys, credentials, or private media in an issue."
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: nano-banana-2-1k
+    validations:
+      required: true
+  - type: input
+    id: request_id
+    attributes:
+      label: Request ID
+      description: Include only the request ID, never your API key.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+

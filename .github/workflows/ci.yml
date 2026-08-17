@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate Python examples
+        run: python -m compileall -q examples/python
+      - name: Validate Node.js examples
+        run: |
+          node --check examples/node/generate-image.mjs
+          node --check examples/node/generate-video.mjs
+      - name: Validate public environment template
+        run: |
+          test "$(sed -n '1p' .env.example)" = "ZAOTUYA_BASE_URL=https://zaotuya.com"
+          test "$(sed -n '2p' .env.example)" = "ZAOTUYA_API_KEY="
+      - name: Reject obvious committed secrets
+        run: |
+          if git grep -nE '(sk-[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|ZAOTUYA_API_KEY=(sk-|[A-Za-z0-9]{32,}))' -- ':!*.yml'; then
+            echo "Potential secret found"
+            exit 1
+          fi

@@ -1,0 +1,26 @@
+name: Usage question
+description: Ask about the public API or runnable examples
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: "Remove API keys, email addresses, billing details, and private media before posting."
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - cURL
+        - Python
+        - Node.js
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+

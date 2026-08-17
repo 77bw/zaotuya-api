@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Pricing
+    url: https://zaotuya.com/pricing
+    about: View current models and fixed per-request prices.
+  - name: Service health API
+    url: https://zaotuya.com/api/status
+    about: Check whether the public service endpoint is responding.
+
